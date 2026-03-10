@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欧文老师 - 资深编程教师</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-red: #e50914;
+      --dark-red: #b8060f;
+      --black: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --light-gray: #333333;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .profile-container {
+      text-align: center;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-red);
+      margin-bottom: 1.5rem;
+      object-fit: cover;
+      box-shadow: 0 0 40px rgba(229, 9, 20, 0.4);
+    }
+
+    .name {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--primary-red), var(--white));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      color: var(--primary-red);
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-red);
+    }
+
+    .stat-label {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* About Section */
+    .about {
+      background: var(--dark-gray);
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary-red);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--primary-red);
+      margin: 1rem auto 0;
+    }
+
+    .about-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .about-card {
+      background: var(--black);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--light-gray);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-red);
+    }
+
+    .about-card h3 {
+      color: var(--primary-red);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .about-card p {
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    /* Achievements Section */
+    .achievements {
+      padding: 5rem 2rem;
+      background: var(--black);
+    }
+
+    .achievement-list {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--dark-gray);
+      padding: 1.5rem 2rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary-red);
+      transition: transform 0.3s;
+    }
+
+    .achievement-item:hover {
+      transform: translateX(10px);
+    }
+
+    .achievement-icon {
+      font-size: 2.5rem;
+    }
+
+    .achievement-text {
+      flex: 1;
+    }
+
+    .achievement-text h4 {
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .achievement-text p {
+      color: #888;
+      font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: var(--dark-gray);
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: var(--primary-red);
+      color: var(--white);
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      border: 2px solid var(--primary-red);
+    }
+
+    .contact-btn:hover {
+      background: transparent;
+      color: var(--primary-red);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--black);
+      padding: 2rem;
+      text-align: center;
+      color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .name {
+        font-size: 2rem;
+      }
+
+      .title {
+        font-size: 1.2rem;
+      }
+
+      .stats {
+        gap: 2rem;
+      }
+
+      .achievement-item {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="profile-container">
+      <img
+        src="https://api.dicebear.com/9.x/avataaars.svg?seed=Owen&backgroundColor=b6e3f4"
+        alt="欧文老师"
+        class="avatar"
+      />
+      <h1 class="name">欧文</h1>
+      <p class="title">资深编程教师</p>
+      <p class="tagline">用代码点亮学生的科技梦想，用耐心引领每一个成长的脚步</p>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">年教学经验</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">培养学员</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">获奖指导</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2 class="section-title">关于我</h2>
+    <div class="about-content">
+      <div class="about-card">
+        <h3>📚 教学经验</h3>
+        <p>拥有 5 年编程教学经验，擅长将复杂的编程概念转化为生动有趣的课程内容。相信每个孩子都有无限的潜力，用心去发现和引导。</p>
+      </div>
+      <div class="about-card">
+        <h3>🎯 教学理念</h3>
+        <p>主打启发式教学，注重培养学生的逻辑思维能力和解决问题的能力。课堂氛围轻松活跃，让学生在快乐中学习，在实践中成长。</p>
+      </div>
+      <div class="about-card">
+        <h3>💻 专业领域</h3>
+        <p>精通 Python、C++、Scratch 等编程语言，擅长信息学奥赛、蓝桥杯、NOC 等各类编程竞赛的辅导培训。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="achievements">
+    <h2 class="section-title">荣誉成就</h2>
+    <div class="achievement-list">
+      <div class="achievement-item">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-text">
+          <h4>白名单赛事国赛指导</h4>
+          <p>指导学生获得全国青少年信息学奥林匹克竞赛（NOI）国赛级别奖项</p>
+        </div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🥇</div>
+        <div class="achievement-text">
+          <h4>蓝桥杯金奖指导</h4>
+          <p>累计指导学生获得蓝桥杯全国软件和信息技术专业人才大赛金奖 20+ 人次</p>
+        </div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">🌟</div>
+        <div class="achievement-text">
+          <h4>NOC 大赛特等奖</h4>
+          <p>指导学员获得全国中小学信息技术创新与实践大赛（NOC）特等奖</p>
+        </div>
+      </div>
+      <div class="achievement-item">
+        <div class="achievement-icon">💡</div>
+        <div class="achievement-text">
+          <h4>科技创新指导</h4>
+          <p>辅导学生完成多个科技创新项目，获得省市级科技创新大赛一等奖</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="section-title">联系我</h2>
+    <p style="color: #888; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+      如果您对孩子的编程学习有任何疑问，或者想要了解课程详情，欢迎随时联系我。
+    </p>
+    <a href="mailto:owen@example.com" class="contact-btn">发送邮件</a>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 欧文老师 · 用代码创造未来</p>
+  </footer>
+</body>
+</html>
